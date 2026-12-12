@@ -289,7 +289,11 @@ category_overrides = {
   0x1CF0: 'Symbol',
   0x1CF1: 'Symbol',
 
-  0x0A51: 'M', # https://github.com/harfbuzz/harfbuzz/issues/524
+  # Gurmukhi Udaat is a subjoined, consonant-like sign that goes after the
+  # consonant and before any vowel sign; shape it like Yakash (U+0A75).
+  # See Unicode Standard Section 12.3 and L2/05-344, Section D.
+  # https://github.com/harfbuzz/harfbuzz/issues/524
+  0x0A51: 'CM',
 
   # According to ScriptExtensions.txt, these Grantha marks may also be used in Tamil,
   # so the Indic shaper needs to know their categories.
@@ -384,8 +388,6 @@ category_overrides = {
   0x104A: 'PLACEHOLDER',
 }
 position_overrides = {
-
-  0x0A51: 'BELOW_C', # https://github.com/harfbuzz/harfbuzz/issues/524
 
   0x0B01: 'BEFORE_SUB', # Oriya Bindu is BeforeSub in the spec.
 }
